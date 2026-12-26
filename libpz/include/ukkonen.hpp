@@ -6,52 +6,59 @@
 class Ukkonen {
 public:
   /**
-   * Finds whether two strings are within edit distance k
-   * of each other using Ukkonen's algorithm.
+   * @brief Checks whether two strings have an edit distance of at most k.
+   *
+   * Uses Ukkonen's banded dynamic programming algorithm to determine whether
+   * the edit distance between s and t is within the specified threshold.
+   *
    * @param s The first string.
    * @param t The second string.
-   * @param k The maximum edit distance.
-   * @return True if the edit distance between s and t is
-   * less than or equal to k, false otherwise.
+   * @param k The maximum edit distance allowed.
+   * @return true if the edit distance is at most k, false otherwise.
+   *
+   * @note Time complexity: O(m * k), where m is the length of s.
+   *       Space complexity: O(k).
+   *       Use locate() when searching for matching substrings in a text.
    */
-
   bool edit_within_k(const std::string &s, const std::string &t,
                      unsigned int k);
 
   /**
-   * Finds every non-empty substring of text whose edit distance
-   * from pattern is at most k.
+   * @brief Finds all non-empty substrings of text within edit distance k
+   *        of pattern.
    *
-   * Each match is represented as a pair of integers (start, end)
-   * where start is the starting index of the match in text and end is the
-   * ending index of the match in text. Both the indices are 0-based, and
-   * inclusive.
+   * Each match is represented by a pair (start, end), where both indices
+   * are zero-based and inclusive. Different matching substrings are returned
+   * separately, even when they have the same starting position.
    *
-   * Different substrings are returned as different pairs, even
-   * when they have the same starting position.
-   *
-   * @param pattern The pattern string to match against.
-   * @param text The text string to search within.
+   * @param pattern The pattern string to match.
+   * @param text The text to search within.
    * @param k The maximum edit distance allowed for a match.
-   * @return A vector of pairs, where each pair represents the starting and
-   * ending indices of a substring in text that matches pattern within edit
-   * distance k.
+   * @return A vector of (start, end) pairs representing matching substrings.
+   *
+   * @note Time complexity: O(n * m * k), where m is the pattern length
+   *       and n is the text length.
+   *       Auxiliary working space: O(k), excluding the returned vector.
+   *       Use count() when only the number of matches is needed.
    */
-
   std::vector<std::pair<int, int>>
   locate(const std::string &pattern, const std::string &text, unsigned int k);
 
   /**
-   * Counts every non-empty substring whose edit distance from pattern is at
-   * most k.
+   * @brief Counts all non-empty substrings of text within edit distance k
+   *        of pattern.
    *
-   * @param pattern The pattern string to match against.
-   * @param text The text string to search within.
+   * @param pattern The pattern string to match.
+   * @param text The text to search within.
    * @param k The maximum edit distance allowed for a match.
-   * @return The count of substrings in text that match pattern within edit
-   * distance k.
+   * @return The number of matching non-empty substrings.
+   *
+   * @note Time complexity: O(n * m * k), where m is the pattern length
+   *       and n is the text length.
+   *       Auxiliary working space: O(k), excluding the temporary vector
+   *       of matching positions constructed by locate().
+   *       Use locate() when the matching positions are also required.
    */
-
   int count(const std::string &pattern, const std::string &text,
             unsigned int k);
 };
